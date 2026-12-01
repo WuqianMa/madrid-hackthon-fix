@@ -8,7 +8,7 @@
 
 ## 1. Executive Summary & Hypothesis Verdict
 
-This study tests the 7-stage hypothesis — **bulk document extraction $\rightarrow$ indexed relational database $\rightarrow$ relational retrieval $\rightarrow$ combinatorial payment/settlement search $\rightarrow$ constrained allocation without a trained candidate-ranking model** — on the original 4-year **TRAIN** dataset (`2021-07-01` to `2025-06-30`; `1,489,931` bank transactions, `5,644,153` open items, `131,637` PDFs, `50,890` remittance advices, `669` CAMT.053 XMLs) using the official deterministic scorer ([bankrec_score.py](bankrec-docs-and-masters/starter/bankrec_score.py)).
+This study tests the 7-stage hypothesis — **bulk document extraction $`\rightarrow`$ indexed relational database $`\rightarrow`$ relational retrieval $`\rightarrow`$ combinatorial payment/settlement search $`\rightarrow`$ constrained allocation without a trained candidate-ranking model** — on the original 4-year **TRAIN** dataset (`2021-07-01` to `2025-06-30`; `1,489,931` bank transactions, `5,644,153` open items, `131,637` PDFs, `50,890` remittance advices, `669` CAMT.053 XMLs) using the official deterministic scorer ([bankrec_score.py](bankrec-docs-and-masters/starter/bankrec_score.py)).
 
 > [!IMPORTANT]
 > **Recorded result (full four-year TRAIN, no trained ranking model):**
@@ -30,89 +30,89 @@ This study tests the 7-stage hypothesis — **bulk document extraction $\rightar
 
 ### 2.1 State Space & Relational Hypergraph
 
-Let $\mathcal{T}$ be the chronologically ordered set of bank statement lines (`1,489,931` lines) and $\mathcal{I} = \mathcal{I}_{\text{ARI}} \cup \mathcal{I}_{\text{ARC}} \cup \mathcal{I}_{\text{API}} \cup \mathcal{I}_{\text{APC}}$ the set of ERP open items (`5,644,153` items), each with integer amount $a_i \in \mathbb{Z}_{>0}$ (cents), currency $c_i$, entity $e_i$, party $p_i$, issue date $\tau_i$, due date $\delta_i$, and accounting sign $\sigma_i \in \{+1, -1\}$ ($+1$ for invoices and $-1$ for netted credit notes in ordinary invoice-paying flows; refund directions require the corresponding signed treatment).
+Let $`\mathcal{T}`$ be the chronologically ordered set of bank statement lines (`1,489,931` lines) and $`\mathcal{I} = \mathcal{I}_{\text{ARI}} \cup \mathcal{I}_{\text{ARC}} \cup \mathcal{I}_{\text{API}} \cup \mathcal{I}_{\text{APC}}`$ the set of ERP open items (`5,644,153` items), each with integer amount $`a_i \in \mathbb{Z}_{>0}`$ (cents), currency $`c_i`$, entity $`e_i`$, party $`p_i`$, issue date $`\tau_i`$, due date $`\delta_i`$, and accounting sign $`\sigma_i \in \{+1, -1\}`$ ($`+1`$ for invoices and $`-1`$ for netted credit notes in ordinary invoice-paying flows; refund directions require the corresponding signed treatment).
 
-Stages 1–3 materialize a relational evidence hypergraph $\mathcal{G} = (\mathcal{T} \cup \mathcal{I} \cup \mathcal{P} \cup \mathcal{D}, \mathcal{E})$ linking bank lines, items, corporate party groups $\mathcal{P}$, and extracted document hyperedges $\mathcal{D}$:
+Stages 1–3 materialize a relational evidence hypergraph $`\mathcal{G} = (\mathcal{T} \cup \mathcal{I} \cup \mathcal{P} \cup \mathcal{D}, \mathcal{E})`$ linking bank lines, items, corporate party groups $`\mathcal{P}`$, and extracted document hyperedges $`\mathcal{D}`$:
 
-- **Double-entry bank edges** $\mathcal{E}_{\text{bank}} \subset \mathcal{T} \times \mathcal{T}$ (cash-pool sweeps, internal transfers, intercompany legs, FX deals, bank reversals).
-- **Channel batch hyperedges** $\mathcal{E}_{\text{batch}}$ (SEPA direct debits, card settlements, cheque deposits, payment runs & confirming maturity groups).
-- **Remittance advice hyperedges** $\mathcal{E}_{\text{RA}}$ (PDF/XLSX/CSV/TXT line-level gross/deduction/net schedules).
-- **PDF contractual item annotations** (instalment schedules $\vec{s}_i$, retention $(r_i, a_i - r_i)$, advance deductions, cancellation/replacement redirects $i \rightarrow i'$, service months, factoring notices, new IBANs).
+- **Double-entry bank edges** $`\mathcal{E}_{\text{bank}} \subset \mathcal{T} \times \mathcal{T}`$ (cash-pool sweeps, internal transfers, intercompany legs, FX deals, bank reversals).
+- **Channel batch hyperedges** $`\mathcal{E}_{\text{batch}}`$ (SEPA direct debits, card settlements, cheque deposits, payment runs & confirming maturity groups).
+- **Remittance advice hyperedges** $`\mathcal{E}_{\text{RA}}`$ (PDF/XLSX/CSV/TXT line-level gross/deduction/net schedules).
+- **PDF contractual item annotations** (instalment schedules $`\vec{s}_i`$, retention $`(r_i, a_i - r_i)`$, advance deductions, cancellation/replacement redirects $`i \rightarrow i'`$, service months, factoring notices, new IBANs).
 - **CAMT.053 XML enrichments** (intermediary charges `<Chrgs>`, SEPA return reason `<RtrInf>`, instructed FX `<CcyXchg>`, ultimate debtor `<UltmtDbtr>`).
 
 ### 2.2 Exact Graph-Component Decomposition
 
-Because no valid item allocation crosses unrelated legal entities except the Spanish/Portuguese shared-treasury cluster (`ES00` holding paying AP for `ES01`/`ES02`/`PT01`), the implementation first performs a global double-entry pass over $\mathcal{E}_{\text{bank}}$ and then schedules **14 legal-entity components**. Independence assumes that all permitted cross-entity item/resource links are contained in the shared-treasury cluster; this is a policy-based decomposition, not a proof of global optimality:
+Because no valid item allocation crosses unrelated legal entities except the Spanish/Portuguese shared-treasury cluster (`ES00` holding paying AP for `ES01`/`ES02`/`PT01`), the implementation first performs a global double-entry pass over $`\mathcal{E}_{\text{bank}}`$ and then schedules **14 legal-entity components**. Independence assumes that all permitted cross-entity item/resource links are contained in the shared-treasury cluster; this is a policy-based decomposition, not a proof of global optimality:
 
-$$
+```math
 \begin{aligned}
 \mathcal{C}=\{\,&\{\text{ES00, ES01, ES02, PT01}\},\{\text{US01}\},\{\text{AU01}\},\{\text{FR01}\},\\
 &\{\text{CN01}\},\{\text{DE01}\},\{\text{IT01}\},\{\text{BR01}\},\{\text{MX01}\},\\
 &\{\text{NL01}\},\{\text{PL01}\},\{\text{UK01}\},\{\text{CH01}\},\{\text{MA01}\}\}.
 \end{aligned}
-$$
+```
 
 ### 2.3 Dynamic Ledger Constraints & Policy Equations
 
-The intended accounting model maintains dynamic open balances $b_i(t) \in [0, a_i]$ with $b_i(0) = a_i$ (and $b_i(0) = 0$ for cancelled items). For each bank transaction $t \in \mathcal{T}$ with cash magnitude $y_t = |m_t|$ (in currency $c_t$), choose either a non-item category $\gamma_t \in \Gamma$ or an allocation set $\{(i, x_{t,i}, \varepsilon_{t,i})\}_{i \in S_t}$ satisfying the following intended constraints. Section 5.4 distinguishes these invariants from the independent audit’s observed violations.
+The intended accounting model maintains dynamic open balances $`b_i(t) \in [0, a_i]`$ with $`b_i(0) = a_i`$ (and $`b_i(0) = 0`$ for cancelled items). For each bank transaction $`t \in \mathcal{T}`$ with cash magnitude $`y_t = |m_t|`$ (in currency $`c_t`$), choose either a non-item category $`\gamma_t \in \Gamma`$ or an allocation set $`\{(i, x_{t,i}, \varepsilon_{t,i})\}_{i \in S_t}`$ satisfying the following intended constraints. Section 5.4 distinguishes these invariants from the independent audit’s observed violations.
 
 **1. Non-Over-Clearing Balance Invariant** (excluding `DUPLICATE_PAYMENT` and `RETURNED`):
 
-$$
+```math
 0 < x_{t,i} \le b_i(t^-) \quad \text{and} \quad b_i(t^+) = b_i(t^-) - x_{t,i} \ge 0
-$$
+```
 
 **2. Exact Cash Conservation (Clean Same-Currency Settlements):**
 
-$$
+```math
 \left| \sum_{i \in S_t} \sigma_i x_{t,i} - y_t \right| \le \tau_{\text{round}} \quad (\tau_{\text{round}} \le 2\text{ cents})
-$$
+```
 
-**3. Policy-Constrained Exception Equations:** the following examples assume an initially fully open single invoice, $b_i(t^-)=a_i$. [POLICIES §3](bankrec-docs-and-masters/POLICIES.md) specifies eligibility and exception precedence.
+**3. Policy-Constrained Exception Equations:** the following examples assume an initially fully open single invoice, $`b_i(t^-)=a_i`$. [POLICIES §3](bankrec-docs-and-masters/POLICIES.md) specifies eligibility and exception precedence.
 
-- `SHORT_DISCOUNT`: $x_{t,i} = b_i(t^-)$ (full clearance) when the documented discount applies, $y_t = a_i - \operatorname{round}(d_i a_i)$, and $\text{date}_t \le \tau_i + D_i + 3$, where $D_i$ is the discount period in days. Late discounts revert to `PARTIAL` with $x_{t,i} = y_t$.
-- `SHORT_WITHHOLDING`: $x_{t,i} = b_i(t^-)$ when eligible counterparties in $\{\text{MX},\text{BR},\text{MA}\}$ withhold at a policy-specified rate $w\in\{1.25\%,1.5\%,10\%\}$ and $y_t = a_i - \operatorname{round}(w a_i)$.
-- `SHORT_BANK_CHARGES`: $x_{t,i}=b_i(t^-)$ for an eligible non-SEPA cross-border transfer when the supported shortfall $\Delta=a_i-y_t$ satisfies **both** $\Delta_{\mathrm{EUR}}\le60\ \mathrm{EUR}$ and $\Delta\le0.02a_i$. CAMT XML charges provide supporting evidence.
-- `FX_DIFFERENCE`: $x_{t,i} = b_i(t^-)$ in **item currency** $c_i$ when $c_t \ne c_i$ and converted cash lies within the FX band (`POLICIES §3`; 3% tolerance).
-- `UNIDENTIFIED`: the policy label means **no open item exists** for the receipt ($\gamma_t = \text{UNIDENTIFIED}, \varepsilon_t = \text{UNIDENTIFIED}$). The solver also uses it as a fallback after unsuccessful supported search; that operational fallback can be wrong and explains the false positives in Section 4.4.
+- `SHORT_DISCOUNT`: $`x_{t,i} = b_i(t^-)`$ (full clearance) when the documented discount applies, $`y_t = a_i - \operatorname{round}(d_i a_i)`$, and $`\text{date}_t \le \tau_i + D_i + 3`$, where $`D_i`$ is the discount period in days. Late discounts revert to `PARTIAL` with $`x_{t,i} = y_t`$.
+- `SHORT_WITHHOLDING`: $`x_{t,i} = b_i(t^-)`$ when eligible counterparties in $`\{\text{MX},\text{BR},\text{MA}\}`$ withhold at a policy-specified rate $`w\in\{1.25\%,1.5\%,10\%\}`$ and $`y_t = a_i - \operatorname{round}(w a_i)`$.
+- `SHORT_BANK_CHARGES`: $`x_{t,i}=b_i(t^-)`$ for an eligible non-SEPA cross-border transfer when the supported shortfall $`\Delta=a_i-y_t`$ satisfies **both** $`\Delta_{\mathrm{EUR}}\le60\ \mathrm{EUR}`$ and $`\Delta\le0.02a_i`$. CAMT XML charges provide supporting evidence.
+- `FX_DIFFERENCE`: $`x_{t,i} = b_i(t^-)`$ in **item currency** $`c_i`$ when $`c_t \ne c_i`$ and converted cash lies within the FX band (`POLICIES §3`; 3% tolerance).
+- `UNIDENTIFIED`: the policy label means **no open item exists** for the receipt ($`\gamma_t = \text{UNIDENTIFIED}, \varepsilon_t = \text{UNIDENTIFIED}`$). The solver also uses it as a fallback after unsuccessful supported search; that operational fallback can be wrong and explains the false positives in Section 4.4.
 
 ### 2.4 Subset-Sum Search and Density (Lagarias–Odlyzko)
 
-When a transaction $t$ carries no batch, RA, or invoice reference, Stage 5 must solve a signed subset-sum problem over the $n$ open items of party group $P_t$:
+When a transaction $`t`$ carries no batch, RA, or invoice reference, Stage 5 must solve a signed subset-sum problem over the $`n`$ open items of party group $`P_t`$:
 
-$$
+```math
 \sum_{i \in S} \sigma_i b_i(t^-) = y_t, \qquad S \subseteq \text{Open}(P_t, t)
-$$
+```
 
 The density statistic is
 
-$$
+```math
 d = \frac{n}{\log_2(\max_i b_i)}.
-$$
+```
 
 Lagarias and Odlyzko analyze low-density subset-sum algorithms under specific assumptions; **density alone does not determine uniqueness for a given payment target**. See their primary paper, [*Solving Low-Density Subset Sum Problems* (1985)](https://web.stevens.edu/algebraic/Files/SubsetSum/p229-lagarias.pdf).
 
-For fixed integer signed weights, let $R$ be the number of possible integer sum values between the smallest and largest subset sum:
+For fixed integer signed weights, let $`R`$ be the number of possible integer sum values between the smallest and largest subset sum:
 
-$$
+```math
 R = 1 + \sum_{i=1}^{n} |\sigma_i b_i|.
-$$
+```
 
-There are $2^n$ subsets. The pigeonhole principle implies that **some** subsets collide if $2^n > R$; it does not imply a collision at the observed target $y_t$. As an illustration, weights $\{1,2,3\}$ have $d=3/\log_2 3>1$, but target $1$ has a unique subset while target $3$ has two. Small $d$ also does not by itself prove uniqueness.
+There are $`2^n`$ subsets. The pigeonhole principle implies that **some** subsets collide if $`2^n > R`$; it does not imply a collision at the observed target $`y_t`$. As an illustration, weights $`\{1,2,3\}`$ have $`d=3/\log_2 3>1`$, but target $`1`$ has a unique subset while target $`3`$ has two. Small $`d`$ also does not by itself prove uniqueness.
 
 The archived profiling code uses a proxy, not the actual open pool at each transaction:
 
-$$
+```math
 \widehat n_p = \max\!\left(1,\operatorname{round}(1.5 M_p)\right),
 \qquad
 \widehat d_p = \frac{\widehat n_p}{\log_2(\max(2,A_p))},
-$$
+```
 
-where $M_p$ is the party’s peak monthly AR invoice count and $A_p$ its largest AR invoice amount in cents. These descriptive statistics help prioritize richer evidence; they do not prove that particular transactions are unsolvable.
+where $`M_p`$ is the party’s peak monthly AR invoice count and $`A_p`$ its largest AR invoice amount in cents. These descriptive statistics help prioritize richer evidence; they do not prove that particular transactions are unsolvable.
 
 Empirical density measurements across all 4 years of TRAIN ([density_analysis_train.json](work/density_analysis_train.json), produced by [analyze_density.py](src/analyze_density.py)):
 
-| Customer Segment | Active Customers | Total AR Invoices | Peak Monthly Invs (p50 / p90 / max) | Customers with proxy $\widehat d \ge 1$ | Why / Resolution Mechanism |
+| Customer Segment | Active Customers | Total AR Invoices | Peak Monthly Invs (p50 / p90 / max) | Customers with proxy $`\widehat d \ge 1`$ | Why / Resolution Mechanism |
 | :--- | ---: | ---: | ---: | ---: | :--- |
 | `KEY_ACCOUNT` | 186 | 1,337,083 | 158 / 524 / 931 | **100.00%** | Dense candidate pools; source-linked retrieval via Remittance Advices (`50,890` RAs, up to `912` lines). |
 | `WEB_CARD` | 5 | 160,764 | 478 / 2,396 / 2,396 | **100.00%** | Dense candidate pools; source-linked retrieval via Card Settlement CSVs (`10,051` batches). |
@@ -130,23 +130,23 @@ Replace “Which invoice has the closest amount/name?” with:
 
 For an incoming payment with an invoice and a netted credit note:
 
-$$
+```math
 1{,}000 - 100 = 900\ \mathrm{EUR}.
-$$
+```
 
 The 900 EUR bank receipt requires **two** allocation rows, with positive output amounts 1,000 and 100. A valid 2% discount on an open 1,000 EUR invoice instead gives 980 EUR cash, but 1,000 EUR cleared with `SHORT_DISCOUNT`, subject to the deadline. The [accounting policies](bankrec-docs-and-masters/POLICIES.md) define these semantics.
 
 The official objective is
 
-$$
+```math
 \mathrm{Score}=100\left(0.50F_{\mathrm{alloc}}+0.30A_{\mathrm{txn}}+0.20F_{\mathrm{exc,macro}}\right).
-$$
+```
 
 Hence, with other metrics fixed,
 
-$$
+```math
 \Delta\mathrm{Score}=50\Delta F_{\mathrm{alloc}}+30\Delta A_{\mathrm{txn}}+20\Delta F_{\mathrm{exc,macro}}.
-$$
+```
 
 Recovering complete groups targets allocation recall and whole-transaction correctness; explaining deductions targets exception macro-F1 as well. A one-percentage-point improvement in the three metrics contributes **0.50**, **0.30**, or **0.20** score points respectively. Sources: [FORMAT.md](bankrec-docs-and-masters/FORMAT.md) and [the official scorer](bankrec-docs-and-masters/starter/bankrec_score.py).
 
@@ -160,7 +160,7 @@ All code is pure Python stdlib (zero external ML libraries, zero paid APIs, dire
 
 - [utils.py](src/utils.py): Deterministic normalization, EU/US amount parsing, N43 multi-line stitching, and pure-Python ReportLab `ASCII85Decode + FlateDecode` PDF stream parser returning exact `(x, y, text)` spans.
 - [build_db.py](src/build_db.py) (**Stages 1–3**): Bulk parses masters, CAMT.053 XMLs, bank statements, ERP items, all PDFs, all RAs, and all batch CSVs into an indexed SQLite database (25 B-tree indexes). Never touches `golden_allocations.csv.gz`.
-- [solver.py](src/solver.py) (**Stages 4–6**): Global double-entry pre-pass (`T0`), then parallel 14-component LPT execution implementing tiered retrieval (`T1` batches/categories $\rightarrow$ `T1.5` remittance advices $\rightarrow$ `T2` reference-anchored exact/partial/discount/withholding/tranche/completion $\rightarrow$ `T3` party-partitioned service-month, Meet-in-the-Middle & FIFO-biased Branch-and-Bound subset-sum $\rightarrow$ `T4` principled abstention). Never touches `golden_allocations.csv.gz`.
+- [solver.py](src/solver.py) (**Stages 4–6**): Global double-entry pre-pass (`T0`), then parallel 14-component LPT execution implementing tiered retrieval (`T1` batches/categories $`\rightarrow`$ `T1.5` remittance advices $`\rightarrow`$ `T2` reference-anchored exact/partial/discount/withholding/tranche/completion $`\rightarrow`$ `T3` party-partitioned service-month, Meet-in-the-Middle & FIFO-biased Branch-and-Bound subset-sum $`\rightarrow`$ `T4` principled abstention). Never touches `golden_allocations.csv.gz`.
 - [audit_metrics.py](src/audit_metrics.py): Input-only accounting consistency, search complexity, and runtime auditor. Never touches `golden_allocations.csv.gz`.
 - [evaluate.py](src/evaluate.py) (**Stage 7**): Independent evaluator calling official [bankrec_score.py](bankrec-docs-and-masters/starter/bankrec_score.py). Because the full 4-year TRAIN file (`4.93M` rows) exceeds the 6-month competition upload guardrail (`60 MB` / `3M` rows), `evaluate.py` reports **both** the full 4-year aggregate (exact official scoring math, uncompressed/decompression byte caps and the row cap relaxed in memory) **and** all 8 individual 6-month windows validated with **100% unmodified** `bankrec_score.py`.
 - [ablation_sample.py](src/ablation_sample.py): Component-removal harness on `sample`. The separate archived no-subset variant is not implemented in the current harness.
@@ -181,7 +181,7 @@ All code is pure Python stdlib (zero external ML libraries, zero paid APIs, dire
 | [7-stage v4](work/eval_train_v4.json) | Full TRAIN | **90.89** | 0.9247 | 0.9763 | 0.8782 | 0.9314 | 0.8355 | 0.8556 |
 | [Current source, freshly verified](work/eval_sample_verified.json) | sample | **89.27** | 0.8993 | 0.9929 | 0.8218 | 0.9341 | 0.8143 | 0.7784 |
 
-*Note on `v3` $\rightarrow$ `v4` (`+1.59` pts on full TRAIN):* Adding historical M&A aliases from `items.party_name`, `POLICIES §5.6` service-month inference (`31,083` txns), DD `RECIBO <suffix>` resolution (`ar_dd_batch`: `99.98%`), per-group Tier-3 partitioning, and active `open_by_party` indexing improved both accuracy (`+2.32` pp) and the measured v4 runtime. The archived reports do not isolate each individual v4 change’s contribution.
+*Note on `v3` $`\rightarrow`$ `v4` (`+1.59` pts on full TRAIN):* Adding historical M&A aliases from `items.party_name`, `POLICIES §5.6` service-month inference (`31,083` txns), DD `RECIBO <suffix>` resolution (`ar_dd_batch`: `99.98%`), per-group Tier-3 partitioning, and active `open_by_party` indexing improved both accuracy (`+2.32` pp) and the measured v4 runtime. The archived reports do not isolate each individual v4 change’s contribution.
 
 ### 4.2 Temporal Stability: All 8 Unmodified 6-Month Windows (`bankrec_score.py` Verbatim)
 
@@ -196,18 +196,18 @@ All code is pure Python stdlib (zero external ML libraries, zero paid APIs, dire
 | `2024H2` | `ok=True` | **90.64** | 0.9194 | 0.9338 | 0.8331 | 663,567 |
 | `2025H1` | `ok=True` | **90.43** | 0.9171 | 0.9325 | 0.8299 | 680,122 |
 
-The score stays within a **`0.94`-point band** (`90.43`–`91.37`) across 4 full years despite M&A customer renames, volume growth (`544k` $\rightarrow$ `680k` rows/half-year), and evolving multi-currency mixes on these inspected TRAIN periods. This is retrospective stability, not a blind test of future drift.
+The score stays within a **`0.94`-point band** (`90.43`–`91.37`) across 4 full years despite M&A customer renames, volume growth (`544k` $`\rightarrow`$ `680k` rows/half-year), and evolving multi-currency mixes on these inspected TRAIN periods. This is retrospective stability, not a blind test of future drift.
 
 ### 4.3 Archived Component-Removal Experiments (`sample`, `v3` baseline = `88.91`)
 
 From [ablation_sample.json](work/ablation_sample.json), the [full v3 evaluation](work/eval_sample_v3.json), and the [separate no-subset evaluation](work/eval_ablation_no_subset.json). These are archived runs, not fresh reruns for publication:
 
-| Ablated Component | Official Score | $\Delta$ vs Full | Alloc F1 | Txn Acc | Exc Macro-F1 |
+| Ablated Component | Official Score | $`\Delta`$ vs Full | Alloc F1 | Txn Acc | Exc Macro-F1 |
 | :--- | ---: | ---: | ---: | ---: | ---: |
 | **Full 7-stage pipeline** | **88.91** | `0.00` | 0.8963 | 0.9285 | 0.8122 |
 | Drop CAMT.053 XML `<Chrgs>` (`no_xml_chrgs`) | 88.91 | `0.00` | 0.8963 | 0.9285 | 0.8122 |
 | Drop all PDF clause extractions (`no_pdfs`) | 88.36 | `-0.55` | 0.8954 | 0.9190 | 0.8010 |
-| Drop Stage 5 subset-sum search $k \ge 2$ (`no_subset_k_ge_2`) | 82.89 | **`-6.02`** | — | — | — |
+| Drop Stage 5 subset-sum search $`k \ge 2`$ (`no_subset_k_ge_2`) | 82.89 | **`-6.02`** | — | — | — |
 | Drop all batch CSVs (`no_batches`) | 79.47 | **`-9.44`** | 0.7464 | 0.8873 | 0.7767 |
 | Drop all Remittance Advices (`no_remittance_advices`) | 78.71 | **`-10.20`** | 0.7667 | 0.9116 | 0.6512 |
 | **CSV-only, zero documents (`csv_only_no_docs`)** | **66.78** | **`-22.13`** | 0.5763 | 0.8607 | 0.6072 |
@@ -251,21 +251,21 @@ From [ablation_sample.json](work/ablation_sample.json), the [full v3 evaluation]
 
 The original report lists **95.00% pair candidate coverage**, **97.00% full-transaction coverage**, and an exact retrieval/search miss decomposition. No corresponding candidate-pool dump, evaluator implementation, or measured coverage artifact is present in the published source or JSON reports. Those counts are therefore **unverified and are not established experimental results** here.
 
-For a future independently evaluated candidate log, let $G$ be the golden item-pair set and $C$ the retrieved candidate-pair set:
+For a future independently evaluated candidate log, let $`G`$ be the golden item-pair set and $`C`$ the retrieved candidate-pair set:
 
-$$
+```math
 \mathrm{CandidateRecall}=\frac{|G\cap C|}{|G|}.
-$$
+```
 
-Let $P_{\mathrm{id}}$ be the predicted item-pair set before amount tolerance. If $P_{\mathrm{id}}\subseteq C$, the missed-pair count decomposes as
+Let $`P_{\mathrm{id}}`$ be the predicted item-pair set before amount tolerance. If $`P_{\mathrm{id}}\subseteq C`$, the missed-pair count decomposes as
 
-$$
+```math
 |G\setminus P_{\mathrm{id}}|
 =
 |G\setminus C|
 +
 |(G\cap C)\setminus P_{\mathrm{id}}|.
-$$
+```
 
 The first term measures retrieval misses; the second measures downstream selection misses. A separate amount-error term is needed to recover the official amount-aware recall. The archived TRAIN v4 scorer establishes **87.8214% official allocation recall**; it does not establish the draft’s candidate-coverage decomposition. Golden labels belong only in this independent evaluation step.
 
@@ -309,18 +309,27 @@ From [audit_report_train.json](work/audit_report_train.json):
 
 ## 6. Conclusions & Next Scientific Directions
 
-1. **Evidence integration and constrained accounting work well on the inspected development data.** The recorded full TRAIN score is **90.89**, with **97.63%** pair precision and **93.14%** transaction accuracy. This supports the implemented deterministic approach under the supplied policies; it does not establish that trained ranking is unnecessary on all future data.
-2. **Target the unresolved mechanisms with controlled comparisons:**
-   - **Windowed joint assignment:** generate competing supported hypotheses before committing balances. For split settlements, a necessary same-currency aggregate condition is
+### 6.1 Evidence Integration and Constrained Accounting
 
-     $$
-     \sum_{j=1}^{K} y_{t_j}=\sum_{i\in S}\sigma_i b_i.
-     $$
+The recorded full TRAIN score is **90.89**, with **97.63%** pair precision and **93.14%** transaction accuracy. This supports the implemented deterministic approach under the supplied policies; it does not establish that trained ranking is unnecessary on all future data.
 
-     That equality alone does not prove a unique partition. Compare a chronological greedy selector with a joint selector using the same hypothesis pool and evidence weights.
-   - **Credit-note and noisy-reference retrieval:** log candidate coverage before claiming a retrieval/search decomposition, then measure whether new candidates repair the weak segments without increasing accounting conflicts.
-   - **Residual disambiguation:** investigate the **53,697 false-positive `UNIDENTIFIED` rows** reported by the scorer. Better supported retrieval, joint decisions, or a separately tested model are hypotheses, not guaranteed score gains.
-3. **Freeze the baseline and report limitations.** Preserve source hashes, predictions, and input evidence; reserve a later evaluation population before further tuning. Report score, per-segment regressions, candidate recall, accounting conflicts, runtime, and optimization status. Full TRAIN has already been inspected and cannot serve as a fresh blind test.
+### 6.2 Controlled Comparisons for Unresolved Mechanisms
+
+**Windowed joint assignment:** generate competing supported hypotheses before committing balances. For split settlements, a necessary same-currency aggregate condition is
+
+```math
+\sum_{j=1}^{K} y_{t_j}=\sum_{i\in S}\sigma_i b_i.
+```
+
+That equality alone does not prove a unique partition. Compare a chronological greedy selector with a joint selector using the same hypothesis pool and evidence weights.
+
+**Credit-note and noisy-reference retrieval:** log candidate coverage before claiming a retrieval/search decomposition, then measure whether new candidates repair the weak segments without increasing accounting conflicts.
+
+**Residual disambiguation:** investigate the **53,697 false-positive `UNIDENTIFIED` rows** reported by the scorer. Better supported retrieval, joint decisions, or a separately tested model are hypotheses, not guaranteed score gains.
+
+### 6.3 Freeze the Baseline and Report Limitations
+
+Preserve source hashes, predictions, and input evidence; reserve a later evaluation population before further tuning. Report score, per-segment regressions, candidate recall, accounting conflicts, runtime, and optimization status. Full TRAIN has already been inspected and cannot serve as a fresh blind test.
 
 ## 7. Reproduction, Sources, and Publication Notes
 
