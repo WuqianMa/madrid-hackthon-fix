@@ -1,0 +1,104 @@
+{
+  "customer_type_complexity": {
+    "KEY_ACCOUNT": {
+      "active_customers": 186,
+      "total_ar_invoices": 1337083,
+      "p50_peak_monthly_invs": 158,
+      "p90_peak_monthly_invs": 524,
+      "p99_peak_monthly_invs": 920,
+      "max_peak_monthly_invs": 931,
+      "pct_customers_density_gt_1": 100.0
+    },
+    "DISTRIBUTOR": {
+      "active_customers": 4749,
+      "total_ar_invoices": 1160108,
+      "p50_peak_monthly_invs": 11,
+      "p90_peak_monthly_invs": 21,
+      "p99_peak_monthly_invs": 35,
+      "max_peak_monthly_invs": 71,
+      "pct_customers_density_gt_1": 30.76
+    },
+    "INSTALLER_DD": {
+      "active_customers": 25088,
+      "total_ar_invoices": 761558,
+      "p50_peak_monthly_invs": 2,
+      "p90_peak_monthly_invs": 4,
+      "p99_peak_monthly_invs": 6,
+      "max_peak_monthly_invs": 12,
+      "pct_customers_density_gt_1": 0.0
+    },
+    "INSTALLER": {
+      "active_customers": 22240,
+      "total_ar_invoices": 488317,
+      "p50_peak_monthly_invs": 2,
+      "p90_peak_monthly_invs": 4,
+      "p99_peak_monthly_invs": 6,
+      "max_peak_monthly_invs": 12,
+      "pct_customers_density_gt_1": 0.0
+    },
+    "WEB_CARD": {
+      "active_customers": 5,
+      "total_ar_invoices": 160764,
+      "p50_peak_monthly_invs": 478,
+      "p90_peak_monthly_invs": 2396,
+      "p99_peak_monthly_invs": 2396,
+      "max_peak_monthly_invs": 2396,
+      "pct_customers_density_gt_1": 100.0
+    },
+    "PROJECT": {
+      "active_customers": 1196,
+      "total_ar_invoices": 55905,
+      "p50_peak_monthly_invs": 4,
+      "p90_peak_monthly_invs": 6,
+      "p99_peak_monthly_invs": 10,
+      "max_peak_monthly_invs": 15,
+      "pct_customers_density_gt_1": 0.0
+    }
+  },
+  "ra_cardinality": {
+    "n_ras": 50890,
+    "total_ra_lines": 1274339,
+    "p50_lines": 7,
+    "p90_lines": 59,
+    "p99_lines": 257,
+    "max_lines": 912,
+    "pct_ras_gt_20_lines": 25.83
+  },
+  "batch_cardinalities": {
+    "direct_debit_batches": {
+      "n_batches": 12505,
+      "total_lines": 713554,
+      "p50": 28,
+      "p90": 171,
+      "max": 346
+    },
+    "card_settlements": {
+      "n_batches": 10051,
+      "total_lines": 147622,
+      "p50": 9,
+      "p90": 36,
+      "max": 116
+    },
+    "cheque_deposits": {
+      "n_batches": 15231,
+      "total_lines": 42284,
+      "p50": 2,
+      "p90": 5,
+      "max": 12
+    },
+    "payment_runs_aggregated": {
+      "n_batches": 345,
+      "total_lines": 325589,
+      "p50": 916,
+      "p90": 1239,
+      "max": 1540
+    },
+    "payment_runs_confirming": {
+      "n_batches": 384,
+      "total_lines": 61336,
+      "p50": 167,
+      "p90": 262,
+      "max": 358
+    }
+  }
+}

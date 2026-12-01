@@ -1,0 +1,25 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Organizer's full datasets stay local. The small synthetic sample is included.
+/train/
+/live/
+/final/
+
+# Keep compact experiment reports; regenerate databases and predictions.
+/work/*
+!/work/*.json
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.log
+*.tar
+*.tar.gz
+*.zip

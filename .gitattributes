@@ -1,0 +1,5 @@
+# Preserve the organizer's original fixture bytes, including fixed-width bank files.
+bankrec-docs-and-masters/sample/** binary
+*.pdf binary
+*.xlsx binary
+*.gz binary

@@ -1,0 +1,29 @@
+{
+  "verified_at_utc": "2026-12-01T02:33:12.475930+00:00",
+  "python_version": "3.12.13 (main, Mar 10 2026, 18:18:07) [Clang 21.1.4 ]",
+  "method": "Copied source into a separate temporary directory; linked the bundled organizer package; rebuilt sample DB, solved, evaluated with the unchanged official scorer, and audited. Original baseline databases and predictions were not modified.",
+  "source_sha256": {
+    "src/ablation_sample.py": "47d5dd6f140135976f6ec38b6d262dcf33eb02c27c6636168caeeeba628d9a5b",
+    "src/analyze_density.py": "7e66a9f1b37d89527ad5bf04639d6a7910383953f86c8e05f84d253f5fae4796",
+    "src/audit_metrics.py": "4e96ad3f9bae49f741c6a3513edd68f0b1669b0dd2315a14919d6739d130db52",
+    "src/build_db.py": "3b9f63c258c13658b7c57f1310daf7c097097bc58d850ef0df5c19b92a6b7fae",
+    "src/evaluate.py": "44667ad8a17c8409b6946e7ba0c8fa27ac0570e94ae0ed27df97daad101894d5",
+    "src/solver.py": "40cb385b026312c1d3490f39d7017b6d951aec82d8c881e27ca8a8a422e02ca1",
+    "src/utils.py": "f11eab1333765672783f09bf5183fa302138bf7d3906ccb371a1f8f5802c27c3"
+  },
+  "organizer_files": 2679,
+  "organizer_tree_sha256": "0477a2820e99fc0269dcb9898f63cde0dccdadc08b84c5fadb3d15e78fee1cfc",
+  "official_scorer_sha256": "1cc74ec1cda3aac6351bf8353cbc38adc81a7b126f9e8c1d75cc5e08bc45fd81",
+  "report_sha256": {
+    "work/eval_sample_verified.json": "7e18335da91b41bdf99366ddf8bf1580de382f91016b8cc55abe9c04e2b13a6a",
+    "work/build_report_sample_verified.json": "f36fa890a0493f4363d34d7ad33869b154123792d871ba0107507b2591825051",
+    "work/solver_report_sample_verified.json": "ed8ea3b62f85b61d8dcf4ab64132a0378af832185678841ec34100c941893e33",
+    "work/audit_report_sample_verified.json": "bd61a9f7a2646495b3cf31d2f58227e16777a553574a1a9336f0a0b4683554e6"
+  },
+  "prior_project": {
+    "url": "https://github.com/WuqianMa/hackthon",
+    "main_commit_at_inspection": "2ed90329045becf403be78a763411f2f974eddc5"
+  },
+  "full_train_rerun": false,
+  "ablations_rerun": false
+}

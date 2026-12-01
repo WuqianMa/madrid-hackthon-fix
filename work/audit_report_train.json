@@ -1,0 +1,89 @@
+{
+  "phase": "train",
+  "build_metrics": {
+    "total_build_s": 156.03,
+    "db_size_mb": 2698.62,
+    "peak_rss_mb": 528.81,
+    "pdfs_parsed": "131637/131637",
+    "ras_parsed": "50890/50890",
+    "ras_arith_conserved": 50039,
+    "camt_xml_enriched": 55221
+  },
+  "solver_metrics": {
+    "total_txns": 1489931,
+    "total_pred_rows": 4927759,
+    "item_rows": 4732131,
+    "category_rows": 195628,
+    "total_solve_s": 716.16,
+    "txns_per_sec": 2080.4,
+    "total_search_nodes": 353649082,
+    "avg_nodes_per_txn": 237.36,
+    "tier_group_counts": {
+      "T0_double_entry_graph": 21740,
+      "T1_nonitem_categories": 88413,
+      "T1_batch_channels_and_returns": 466146,
+      "T1.5_remittance_advices": 50881,
+      "T2_reference_anchored": 401048,
+      "T3_party_subset_search": 376429,
+      "T4_abstention": 85274
+    },
+    "tier_group_pct": {
+      "T0_double_entry_graph": 1.46,
+      "T1_nonitem_categories": 5.93,
+      "T1_batch_channels_and_returns": 31.29,
+      "T1.5_remittance_advices": 3.41,
+      "T2_reference_anchored": 26.92,
+      "T3_party_subset_search": 25.26,
+      "T4_abstention": 5.72
+    }
+  },
+  "accounting_consistency": {
+    "distinct_items_touched": 4597649,
+    "fully_cleared_items": 4551648,
+    "partially_cleared_items": 34788,
+    "over_cleared_items_gt_total": 3577,
+    "under_zero_items": 47,
+    "same_ccy_clean_txns": 1109996,
+    "same_ccy_clean_exact_cash_conserved": 1099356,
+    "same_ccy_clean_conserved_pct": 99.04,
+    "non_conserved_clean_count_incl_card_fees": 10640,
+    "duplicate_rows_emitted": 5596,
+    "returned_rows_emitted": 30036
+  },
+  "predicted_exception_counts": {
+    "FX_DIFFERENCE": 100956,
+    "SHORT_DISCOUNT": 93180,
+    "PARTIAL": 88757,
+    "UNIDENTIFIED": 86838,
+    "RETURNED": 30036,
+    "SHORT_WITHHOLDING": 29556,
+    "SHORT_DISPUTE": 17306,
+    "DUPLICATE_PAYMENT": 5596,
+    "OVERPAYMENT": 2311,
+    "SHORT_BANK_CHARGES": 1294
+  },
+  "predicted_category_counts": {
+    "UNIDENTIFIED": 86838,
+    "BANK_FEES": 71529,
+    "CASH_POOL": 12576,
+    "PAYROLL": 3897,
+    "INTERCOMPANY": 3013,
+    "LEASING": 2832,
+    "BANK_REVERSAL": 2664,
+    "CUSTOMER_REFUND": 2468,
+    "CUSTOMER_ADVANCE": 1983,
+    "INTERNAL_TRANSFER": 1936,
+    "FX_DEAL": 1551,
+    "TAX_PAYMENT": 943,
+    "LOAN_REPAYMENT": 832,
+    "SOCIAL_SECURITY": 769,
+    "CARD_EXPENSES": 718,
+    "SUPPLIER_REFUND": 322,
+    "INTEREST_INCOME": 320,
+    "INSURANCE": 220,
+    "INTEREST_EXPENSE": 181,
+    "LOAN_DRAWDOWN": 32,
+    "TAX_REFUND": 4
+  },
+  "audit_time_s": 24.8
+}

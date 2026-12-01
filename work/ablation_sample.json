@@ -1,0 +1,43 @@
+{
+  "full_7stage": {
+    "score": 88.91,
+    "allocation_f1": 0.896309,
+    "txn_accuracy": 0.928462,
+    "exception_macro_f1": 0.812239
+  },
+  "no_xml_chrgs": {
+    "score": 88.91,
+    "delta_vs_full": 0.0,
+    "allocation_f1": 0.896309,
+    "txn_accuracy": 0.928462,
+    "exception_macro_f1": 0.812239
+  },
+  "no_pdfs": {
+    "score": 88.36,
+    "delta_vs_full": -0.55,
+    "allocation_f1": 0.895443,
+    "txn_accuracy": 0.919049,
+    "exception_macro_f1": 0.801019
+  },
+  "no_remittance_advices": {
+    "score": 78.71,
+    "delta_vs_full": -10.2,
+    "allocation_f1": 0.766748,
+    "txn_accuracy": 0.911637,
+    "exception_macro_f1": 0.651228
+  },
+  "no_batches": {
+    "score": 79.47,
+    "delta_vs_full": -9.44,
+    "allocation_f1": 0.746386,
+    "txn_accuracy": 0.887281,
+    "exception_macro_f1": 0.776694
+  },
+  "csv_only_no_docs": {
+    "score": 66.78,
+    "delta_vs_full": -22.13,
+    "allocation_f1": 0.576281,
+    "txn_accuracy": 0.860689,
+    "exception_macro_f1": 0.607214
+  }
+}

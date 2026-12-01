@@ -1,0 +1,84 @@
+{
+  "phase": "sample",
+  "build_metrics": {
+    "total_build_s": 1.82,
+    "db_size_mb": 43.11,
+    "peak_rss_mb": 170.78,
+    "pdfs_parsed": "2298/2298",
+    "ras_parsed": "331/331",
+    "ras_arith_conserved": 324,
+    "camt_xml_enriched": 105
+  },
+  "solver_metrics": {
+    "total_txns": 8499,
+    "total_pred_rows": 30707,
+    "item_rows": 29515,
+    "category_rows": 1192,
+    "total_solve_s": 1.31,
+    "txns_per_sec": 6487.8,
+    "total_search_nodes": 854058,
+    "avg_nodes_per_txn": 100.49,
+    "tier_group_counts": {
+      "T0_double_entry_graph": 93,
+      "T1_nonitem_categories": 644,
+      "T1_batch_channels_and_returns": 1925,
+      "T1.5_remittance_advices": 318,
+      "T2_reference_anchored": 2741,
+      "T3_party_subset_search": 2323,
+      "T4_abstention": 455
+    },
+    "tier_group_pct": {
+      "T0_double_entry_graph": 1.09,
+      "T1_nonitem_categories": 7.58,
+      "T1_batch_channels_and_returns": 22.65,
+      "T1.5_remittance_advices": 3.74,
+      "T2_reference_anchored": 32.25,
+      "T3_party_subset_search": 27.33,
+      "T4_abstention": 5.35
+    }
+  },
+  "accounting_consistency": {
+    "distinct_items_touched": 29213,
+    "fully_cleared_items": 28238,
+    "partially_cleared_items": 812,
+    "over_cleared_items_gt_total": 9,
+    "under_zero_items": 23,
+    "same_ccy_clean_txns": 6165,
+    "same_ccy_clean_exact_cash_conserved": 6079,
+    "same_ccy_clean_conserved_pct": 98.61,
+    "non_conserved_clean_count_incl_card_fees": 86,
+    "duplicate_rows_emitted": 27,
+    "returned_rows_emitted": 208
+  },
+  "predicted_exception_counts": {
+    "PARTIAL": 594,
+    "FX_DIFFERENCE": 562,
+    "UNIDENTIFIED": 470,
+    "SHORT_DISCOUNT": 231,
+    "RETURNED": 208,
+    "SHORT_DISPUTE": 121,
+    "DUPLICATE_PAYMENT": 27,
+    "OVERPAYMENT": 16,
+    "SHORT_BANK_CHARGES": 8,
+    "SHORT_WITHHOLDING": 5
+  },
+  "predicted_category_counts": {
+    "BANK_FEES": 570,
+    "UNIDENTIFIED": 470,
+    "CASH_POOL": 63,
+    "BANK_REVERSAL": 18,
+    "CUSTOMER_REFUND": 17,
+    "LEASING": 13,
+    "CUSTOMER_ADVANCE": 8,
+    "INTERCOMPANY": 6,
+    "INTERNAL_TRANSFER": 6,
+    "INTEREST_INCOME": 5,
+    "TAX_PAYMENT": 4,
+    "CARD_EXPENSES": 3,
+    "LOAN_REPAYMENT": 3,
+    "PAYROLL": 3,
+    "SOCIAL_SECURITY": 2,
+    "INTEREST_EXPENSE": 1
+  },
+  "audit_time_s": 0.08
+}

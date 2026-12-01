@@ -1,0 +1,69 @@
+{
+  "frozen_at": "2026-12-01T03:26:11",
+  "files": {
+    "src/utils.py": {
+      "size_bytes": 8245,
+      "mtime": 1796087949.507738,
+      "sha256": "f11eab1333765672783f09bf5183fa302138bf7d3906ccb371a1f8f5802c27c3"
+    },
+    "src/build_db.py": {
+      "size_bytes": 50708,
+      "mtime": 1796087948.528338,
+      "sha256": "62ea766a6cf95207cf071da7abc53b59bf2f8dc42fc16cdc5eab28e75548e24c"
+    },
+    "src/solver.py": {
+      "size_bytes": 144237,
+      "mtime": 1796091298.7935536,
+      "sha256": "8129dca6a6cf8dbb039749703420591974e7d15c450ad0b5af949240db3b4a9e"
+    },
+    "src/audit_metrics.py": {
+      "size_bytes": 7953,
+      "mtime": 1796087948.465799,
+      "sha256": "c51ed6b702dec4a6f438e9e03c03230102bf601652c9ef18e89caa06bf7829dc"
+    },
+    "src/evaluate.py": {
+      "size_bytes": 8436,
+      "mtime": 1796087948.6314137,
+      "sha256": "ac1af114df746199ddb8253169201365b6a1f0e44cdd8d07d1a42a7d3072f2d1"
+    },
+    "work/predictions_sample.csv.gz": {
+      "size_bytes": 322210,
+      "mtime": 1796089143.487483,
+      "sha256": "cb5a01f4630d372f2178fa65ecb2904e58e503982de7c7b27afae8e003facd6c"
+    },
+    "work/predictions_train.csv.gz": {
+      "size_bytes": 52048278,
+      "mtime": 1796089869.8087595,
+      "sha256": "c444f0acd0a1bd4ef6fd36df22d82374573fd257f12fbc58d9a74b5384ec07dc"
+    },
+    "work/eval_sample_v4b.json": {
+      "size_bytes": 7000,
+      "mtime": 1796089143.6813693,
+      "sha256": "fc1ead685d34fa9003fa678d43c633fb82876bcb116e282e102098a0b1992a96"
+    },
+    "work/eval_train_v4.json": {
+      "size_bytes": 11151,
+      "mtime": 1796089946.376362,
+      "sha256": "ac6f96a44ccc6994953688c889091b5c9361e0158e7da861476a1a56adfcf9c2"
+    },
+    "work/audit_report_train.json": {
+      "size_bytes": 2522,
+      "mtime": 1796089904.5858462,
+      "sha256": "80fd886708bc43a8e0b0bc32421fc32cff75b9bc6c6b84dc2be1ac8a08956ffb"
+    },
+    "work/solver_report_train.json": {
+      "size_bytes": 36150,
+      "mtime": 1796089869.8108387,
+      "sha256": "8667837653f40333d4b68ae8546760b7d34933804dd6d1b457c909ca502ea5b2"
+    },
+    "work/bankrec_sample.sqlite": {
+      "size_bytes": 45203456,
+      "mtime": 1796086366.1443336,
+      "sha256": "836de05536d4ba1cd01863a142ff450beff2771d43ae76123728124b9a2cf942"
+    },
+    "work/bankrec_train.sqlite": {
+      "size_bytes": 2829705216,
+      "mtime": 1796086566.9534512
+    }
+  }
+}

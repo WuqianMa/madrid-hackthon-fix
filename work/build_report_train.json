@@ -1,0 +1,49 @@
+{
+  "phase": "train",
+  "workers": 8,
+  "stages": {
+    "masters_s": 0.49,
+    "camt_xml_s": 2.31,
+    "bank_txns_s": 11.7,
+    "items_s": 55.94,
+    "pdfs_s": 15.42,
+    "remittance_advices_s": 5.2,
+    "batches_s": 22.36,
+    "indexes_s": 42.59
+  },
+  "counts": {
+    "camt_xml_files": 669,
+    "camt_xml_enriched_txns": 55221,
+    "bank_txns": 1489931,
+    "items": 5644153,
+    "pdfs_total": 131637,
+    "pdfs_ok": 131637,
+    "pdf_clauses": {
+      "cn_REFUND": 3885,
+      "cn_OFFSET": 14504,
+      "factoring": 11821,
+      "cn_PAYOUT": 3315,
+      "cancels_doc": 2627,
+      "cn_CANCEL": 2627,
+      "service_month": 4886,
+      "instalments": 11400,
+      "replaces_doc": 12766,
+      "retention": 7281,
+      "advance_deduction": 2198,
+      "proforma_parsed": 2239,
+      "new_iban": 1324
+    },
+    "ra_headers": 50890,
+    "ra_ok": 50890,
+    "ra_conserved": 50039,
+    "ra_lines": 1274339,
+    "dd_batches": 713554,
+    "card_settlements": 147622,
+    "cheque_deposits": 42284,
+    "payment_runs": 1420037,
+    "party_ibans": 38540
+  },
+  "total_s": 156.03,
+  "db_size_mb": 2698.62,
+  "peak_rss_mb": 528.81
+}
