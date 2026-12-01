@@ -15,6 +15,7 @@ venv/
 # Keep compact experiment reports; regenerate databases and predictions.
 /work/*
 !/work/*.json
+/joint/results/**/*.csv.gz
 *.sqlite
 *.sqlite-*
 *.db

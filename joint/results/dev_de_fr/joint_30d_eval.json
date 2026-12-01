@@ -1,0 +1,510 @@
+{
+  "phase": "train",
+  "entities_filter": "DE01,FR01",
+  "submission": "/Users/q/Desktop/hackthon-try/joint/results/dev_de_fr/joint_30d.csv.gz",
+  "official_cap_relaxed_for_4yr_train": false,
+  "ok": true,
+  "errors": [],
+  "score": 90.6,
+  "metrics": {
+    "allocation_f1": 0.923869,
+    "precision": 0.979742,
+    "recall": 0.874025,
+    "txn_accuracy": 0.945519,
+    "exception_macro_f1": 0.801817,
+    "amount_weighted_accuracy": 0.860771,
+    "rows": 574347,
+    "txns_covered": 187440,
+    "txns_total": 187440
+  },
+  "exception_breakdown": {
+    "PARTIAL": {
+      "gold": 10339,
+      "tp": 8890,
+      "fp": 1316,
+      "fn": 1449,
+      "precision": 0.8711,
+      "recall": 0.8599,
+      "f1": 0.8654
+    },
+    "OVERPAYMENT": {
+      "gold": 284,
+      "tp": 160,
+      "fp": 72,
+      "fn": 124,
+      "precision": 0.6897,
+      "recall": 0.5634,
+      "f1": 0.6202
+    },
+    "SHORT_DISCOUNT": {
+      "gold": 7113,
+      "tp": 6528,
+      "fp": 0,
+      "fn": 585,
+      "precision": 1.0,
+      "recall": 0.9178,
+      "f1": 0.9571
+    },
+    "SHORT_BANK_CHARGES": {
+      "gold": 97,
+      "tp": 65,
+      "fp": 74,
+      "fn": 32,
+      "precision": 0.4676,
+      "recall": 0.6701,
+      "f1": 0.5508
+    },
+    "SHORT_WITHHOLDING": {
+      "gold": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "SHORT_DISPUTE": {
+      "gold": 3006,
+      "tp": 2356,
+      "fp": 0,
+      "fn": 650,
+      "precision": 1.0,
+      "recall": 0.7838,
+      "f1": 0.8788
+    },
+    "DUPLICATE_PAYMENT": {
+      "gold": 483,
+      "tp": 470,
+      "fp": 156,
+      "fn": 13,
+      "precision": 0.7508,
+      "recall": 0.9731,
+      "f1": 0.8476
+    },
+    "UNIDENTIFIED": {
+      "gold": 3707,
+      "tp": 3630,
+      "fp": 5669,
+      "fn": 77,
+      "precision": 0.3904,
+      "recall": 0.9792,
+      "f1": 0.5582
+    },
+    "RETURNED": {
+      "gold": 4230,
+      "tp": 3916,
+      "fp": 196,
+      "fn": 314,
+      "precision": 0.9523,
+      "recall": 0.9258,
+      "f1": 0.9389
+    },
+    "FX_DIFFERENCE": {
+      "gold": 2350,
+      "tp": 2347,
+      "fp": 0,
+      "fn": 3,
+      "precision": 1.0,
+      "recall": 0.9987,
+      "f1": 0.9994
+    }
+  },
+  "segments": {
+    "ap_credit_note_netted": {
+      "n": 2965,
+      "accuracy": 0.996965
+    },
+    "ap_direct_debit": {
+      "n": 4705,
+      "accuracy": 1.0
+    },
+    "ap_duplicate_payment": {
+      "n": 69,
+      "accuracy": 0.913043
+    },
+    "ap_duplicate_refund": {
+      "n": 66,
+      "accuracy": 0.666667
+    },
+    "ap_factored": {
+      "n": 1609,
+      "accuracy": 0.990677
+    },
+    "ap_fx": {
+      "n": 1645,
+      "accuracy": 0.998176
+    },
+    "ap_partial": {
+      "n": 2877,
+      "accuracy": 0.997914
+    },
+    "ap_payment_multi": {
+      "n": 30362,
+      "accuracy": 0.997036
+    },
+    "ap_payment_single": {
+      "n": 23461,
+      "accuracy": 0.998849
+    },
+    "ap_returned_transfer": {
+      "n": 180,
+      "accuracy": 0.794444
+    },
+    "ap_supplier_refund": {
+      "n": 1744,
+      "accuracy": 1.0
+    },
+    "ar_1to1": {
+      "n": 13755,
+      "accuracy": 0.998546
+    },
+    "ar_1to1_remittance": {
+      "n": 23,
+      "accuracy": 1.0
+    },
+    "ar_1toN_credit_note": {
+      "n": 2646,
+      "accuracy": 0.615646
+    },
+    "ar_1toN_remittance": {
+      "n": 704,
+      "accuracy": 0.978693
+    },
+    "ar_1toN_text": {
+      "n": 5501,
+      "accuracy": 0.891656
+    },
+    "ar_advance_deduction": {
+      "n": 227,
+      "accuracy": 0.995595
+    },
+    "ar_card_chargeback": {
+      "n": 21,
+      "accuracy": 1.0
+    },
+    "ar_card_settlement": {
+      "n": 2058,
+      "accuracy": 1.0
+    },
+    "ar_cheque_deposit": {
+      "n": 1912,
+      "accuracy": 0.969665
+    },
+    "ar_cheque_returned": {
+      "n": 92,
+      "accuracy": 0.978261
+    },
+    "ar_credit_note_paid_out": {
+      "n": 19,
+      "accuracy": 1.0
+    },
+    "ar_dd_batch": {
+      "n": 1666,
+      "accuracy": 0.997599
+    },
+    "ar_dd_represented_transfer": {
+      "n": 1029,
+      "accuracy": 0.909621
+    },
+    "ar_dd_returned": {
+      "n": 3649,
+      "accuracy": 0.941628
+    },
+    "ar_discount_late": {
+      "n": 1054,
+      "accuracy": 0.644213
+    },
+    "ar_dispute_settlement": {
+      "n": 1158,
+      "accuracy": 0.999136
+    },
+    "ar_duplicate_payment": {
+      "n": 414,
+      "accuracy": 0.983092
+    },
+    "ar_instalment": {
+      "n": 3562,
+      "accuracy": 0.959854
+    },
+    "ar_n_to_m": {
+      "n": 1665,
+      "accuracy": 0.305706
+    },
+    "ar_new_iban": {
+      "n": 122,
+      "accuracy": 0.97541
+    },
+    "ar_overpayment": {
+      "n": 282,
+      "accuracy": 0.560284
+    },
+    "ar_partial": {
+      "n": 2776,
+      "accuracy": 0.774856
+    },
+    "ar_ref_noise": {
+      "n": 32435,
+      "accuracy": 0.889965
+    },
+    "ar_replaced_invoice": {
+      "n": 242,
+      "accuracy": 0.958678
+    },
+    "ar_retention": {
+      "n": 803,
+      "accuracy": 0.996264
+    },
+    "ar_retention_release": {
+      "n": 515,
+      "accuracy": 0.98835
+    },
+    "ar_same_amount_fifo": {
+      "n": 4391,
+      "accuracy": 0.78957
+    },
+    "ar_same_amount_month": {
+      "n": 3020,
+      "accuracy": 0.995695
+    },
+    "ar_short_bank_charges": {
+      "n": 97,
+      "accuracy": 0.670103
+    },
+    "ar_short_discount": {
+      "n": 6945,
+      "accuracy": 0.922534
+    },
+    "ar_short_dispute": {
+      "n": 1076,
+      "accuracy": 0.776952
+    },
+    "ar_third_party_agency": {
+      "n": 330,
+      "accuracy": 0.727273
+    },
+    "ar_third_party_parent": {
+      "n": 176,
+      "accuracy": 0.903409
+    },
+    "customer_advance": {
+      "n": 229,
+      "accuracy": 1.0
+    },
+    "customer_refund": {
+      "n": 245,
+      "accuracy": 1.0
+    },
+    "nonitem_bank_fees": {
+      "n": 13075,
+      "accuracy": 1.0
+    },
+    "nonitem_bank_fees_intl": {
+      "n": 2607,
+      "accuracy": 1.0
+    },
+    "nonitem_bank_reversal": {
+      "n": 218,
+      "accuracy": 1.0
+    },
+    "nonitem_card_expenses": {
+      "n": 88,
+      "accuracy": 1.0
+    },
+    "nonitem_cash_pool": {
+      "n": 2066,
+      "accuracy": 1.0
+    },
+    "nonitem_insurance": {
+      "n": 27,
+      "accuracy": 1.0
+    },
+    "nonitem_intercompany": {
+      "n": 131,
+      "accuracy": 0.916031
+    },
+    "nonitem_interest_expense": {
+      "n": 16,
+      "accuracy": 1.0
+    },
+    "nonitem_interest_income": {
+      "n": 27,
+      "accuracy": 1.0
+    },
+    "nonitem_internal_transfer": {
+      "n": 236,
+      "accuracy": 1.0
+    },
+    "nonitem_leasing": {
+      "n": 336,
+      "accuracy": 1.0
+    },
+    "nonitem_loan_repayment": {
+      "n": 96,
+      "accuracy": 1.0
+    },
+    "nonitem_payroll": {
+      "n": 96,
+      "accuracy": 1.0
+    },
+    "nonitem_social_security": {
+      "n": 96,
+      "accuracy": 1.0
+    },
+    "nonitem_tax_payment": {
+      "n": 96,
+      "accuracy": 0.854167
+    },
+    "unidentified": {
+      "n": 2606,
+      "accuracy": 0.979279
+    },
+    "unidentified_lookalike": {
+      "n": 1101,
+      "accuracy": 0.97911
+    }
+  },
+  "accounting_audit": {
+    "distinct_items_touched": 528803,
+    "fully_cleared_items": 523161,
+    "partially_cleared_items": 4314,
+    "over_cleared_items_gt_total": 233,
+    "under_zero_items": 4,
+    "same_ccy_clean_txns": 134737,
+    "same_ccy_clean_exact_cash_conserved": 132637,
+    "same_ccy_clean_conserved_pct": 98.44,
+    "duplicate_rows_emitted": 626,
+    "returned_rows_emitted": 4112
+  },
+  "diff_vs_baseline": {
+    "baseline_sub": "/Users/q/Desktop/hackthon-try/work/predictions_train.csv.gz",
+    "newly_corrected_txns": 749,
+    "regressed_txns": 363,
+    "net_txns_delta": 386,
+    "top_gained_segments": [
+      [
+        "ar_ref_noise",
+        197
+      ],
+      [
+        "ar_short_discount",
+        176
+      ],
+      [
+        "ar_same_amount_fifo",
+        72
+      ],
+      [
+        "ar_instalment",
+        52
+      ],
+      [
+        "ar_partial",
+        49
+      ],
+      [
+        "ar_1toN_text",
+        48
+      ],
+      [
+        "ar_1toN_credit_note",
+        28
+      ],
+      [
+        "unidentified",
+        25
+      ],
+      [
+        "ar_1to1",
+        21
+      ],
+      [
+        "ar_advance_deduction",
+        15
+      ],
+      [
+        "ar_n_to_m",
+        11
+      ],
+      [
+        "ar_retention_release",
+        11
+      ],
+      [
+        "ar_short_dispute",
+        5
+      ],
+      [
+        "ar_duplicate_payment",
+        5
+      ],
+      [
+        "ar_retention",
+        5
+      ]
+    ],
+    "top_regressed_segments": [
+      [
+        "ar_ref_noise",
+        89
+      ],
+      [
+        "ar_n_to_m",
+        65
+      ],
+      [
+        "ap_returned_transfer",
+        37
+      ],
+      [
+        "ap_payment_multi",
+        29
+      ],
+      [
+        "ar_1toN_credit_note",
+        22
+      ],
+      [
+        "ar_1toN_text",
+        22
+      ],
+      [
+        "ar_dd_returned",
+        16
+      ],
+      [
+        "unidentified",
+        11
+      ],
+      [
+        "ar_dd_represented_transfer",
+        10
+      ],
+      [
+        "ap_factored",
+        6
+      ],
+      [
+        "ar_short_discount",
+        5
+      ],
+      [
+        "ar_same_amount_month",
+        5
+      ],
+      [
+        "ap_payment_single",
+        5
+      ],
+      [
+        "ar_1to1",
+        5
+      ],
+      [
+        "ar_partial",
+        4
+      ]
+    ]
+  },
+  "half_years": {},
+  "eval_time_s": 38.28
+}
